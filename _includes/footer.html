@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="footer-brand" href="{{ '/' | relative_url }}">
+        {% if site.lab_logo and site.lab_logo != "" %}<img class="logo-img" src="{{ site.lab_logo | relative_url }}" alt="">{% else %}{% include logo.svg %}{% endif %}
+        <strong>{{ site.title }}</strong>
+      </a>
+      <p>{{ site.department }}<br>{{ site.address }}<br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="footer-heading">Pages</h2>
+      <ul>
+        {% for item in site.data.navigation %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer-heading">Elsewhere</h2>
+      <ul>
+        {% if site.social.github and site.social.github != "" %}<li><a href="https://github.com/{{ site.social.github }}">GitHub</a></li>{% endif %}
+        {% if site.social.scholar and site.social.scholar != "" %}<li><a href="{{ site.social.scholar }}">Google Scholar</a></li>{% endif %}
+        {% if site.social.orcid and site.social.orcid != "" %}<li><a href="https://orcid.org/{{ site.social.orcid }}">ORCID</a></li>{% endif %}
+        {% if site.social.linkedin and site.social.linkedin != "" %}<li><a href="{{ site.social.linkedin }}">LinkedIn</a></li>{% endif %}
+        {% if site.social.bluesky and site.social.bluesky != "" %}<li><a href="https://bsky.app/profile/{{ site.social.bluesky }}">Bluesky</a></li>{% endif %}
+        {% if site.social.twitter and site.social.twitter != "" %}<li><a href="https://x.com/{{ site.social.twitter }}">X / Twitter</a></li>{% endif %}
+        <li><a href="{{ '/feed.xml' | relative_url }}">News feed (RSS)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ site.time | date: "%Y" }} {{ site.title }}, {{ site.institution }}</span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>

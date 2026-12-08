@@ -1,0 +1,93 @@
+# ------------------------------------------------------------------
+# PUBLICATIONS — list NEWEST FIRST; the site shows them in this order.
+# Copy a block to add a paper. Only title, authors and year are required.
+#   type:      article | preprint | review | software | book | chapter | thesis
+#   highlight: true  → shown under "Selected papers" on the home page
+#   Lab members: wrap names in ** ** to make them bold.
+#   Links (all optional): doi, url, pdf (a file in assets/pdf/), code, data
+# NOTE: the entries below are fictional examples — replace them.
+# ------------------------------------------------------------------
+
+- title: "Mapping the volatile basis of fishy off-flavour in Chlorella vulgaris biomass"
+  authors: "**Okafor D**, **Kulkarni I**, **Rao M**"
+  journal: "Food Chemistry"
+  year: 2026
+  type: article
+  doi: "10.0000/example.2026.101"
+  data: "https://zenodo.org/"
+  highlight: true
+
+- title: "Lactic fermentation removes beany notes from pea protein isolate"
+  authors: "**Haddad L**, Collaborator A, **Rao M**"
+  journal: "Food Research International"
+  year: 2026
+  type: article
+  doi: "10.0000/example.2026.102"
+
+- title: "Chickpea lines with low lipoxygenase activity show reduced hexanal and improved sensory scores"
+  authors: "**Kulkarni I**, Breeder B, **Rao M**"
+  journal: "bioRxiv"
+  year: 2026
+  type: preprint
+  url: "https://www.biorxiv.org/"
+
+- title: "Flavour challenges of algal and pulse proteins: a review"
+  authors: "**Rao M**, **Okafor D**"
+  journal: "Trends in Food Science & Technology"
+  year: 2025
+  type: review
+  doi: "10.0000/example.2025.201"
+  highlight: true
+
+- title: "A descriptive sensory lexicon for microalgal foods"
+  authors: "**Rao M**, **Kumar R**, Panel Lead C"
+  journal: "Journal of Sensory Studies"
+  year: 2025
+  type: article
+  doi: "10.0000/example.2025.202"
+  pdf: ""
+  highlight: true
+
+- title: "FlavorNet: predicting odour descriptors from GC-MS profiles"
+  authors: "**Okafor D**, **Rao M**"
+  journal: "Journal of Open Source Software"
+  year: 2025
+  type: software
+  code: "https://github.com/your-github/flavornet"
+
+- title: "Roasting conditions shape pyrazine formation in mung bean flour"
+  authors: "Author D, **Rao M**"
+  journal: "LWT – Food Science and Technology"
+  year: 2024
+  type: article
+  doi: "10.0000/example.2024.301"
+
+- title: "Spirulina–lentil blends: masking marine notes in high-protein snacks"
+  authors: "**Rao M**, Author E"
+  journal: "Foods"
+  year: 2024
+  type: article
+
+- title: "Consumer acceptance of algae-enriched flatbreads across three cities"
+  authors: "Author F, **Rao M**, Author G"
+  journal: "Food Quality and Preference"
+  year: 2023
+  type: article
+
+- title: "A headspace SPME method for seaweed volatiles"
+  authors: "**Rao M**, Author H"
+  journal: "Journal of Agricultural and Food Chemistry"
+  year: 2023
+  type: article
+
+- title: "Umami peptides from koji-fermented lentils"
+  authors: "Author I, **Rao M**"
+  journal: "Food & Function"
+  year: 2022
+  type: article
+
+- title: "Flavour formation during processing of plant proteins"
+  authors: "**Rao M**"
+  journal: "PhD thesis, Example University"
+  year: 2021
+  type: thesis

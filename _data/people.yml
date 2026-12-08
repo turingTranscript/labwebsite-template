@@ -1,0 +1,65 @@
+# ------------------------------------------------------------------
+# LAB MEMBERS
+# Add someone: copy a block, edit it, and put their photo in
+# assets/img/people/ (square, ~400×400 px). Leave photo empty to show initials.
+# When someone leaves, change group to `alumni` and add `now:` (where they went).
+# Optional fields: email, website, scholar, orcid, github, bio
+# ------------------------------------------------------------------
+
+# Groups appear on the People page in this order. Rename or add groups freely.
+groups:
+  - key: pi
+    title: Principal Investigator
+  - key: postdoc
+    title: Postdoctoral Researchers
+  - key: phd
+    title: PhD Students
+  - key: ms
+    title: Masters & Project Students
+  - key: staff
+    title: Staff
+  - key: alumni
+    title: Alumni
+
+members:
+  - name: Dr. Meghna Rao
+    group: pi
+    role: Associate Professor · Principal Investigator
+    photo: ""
+    email: flavorlab@example.edu
+    scholar: "https://scholar.google.com/"
+    orcid: "0000-0000-0000-0000"
+    bio: >
+      Flavour chemist working on sustainable proteins. Meghna trained in food
+      chemistry and sensory science and started the lab in 2026 to make algal and
+      pulse-based foods people genuinely enjoy eating.
+
+  - name: Dr. Daniel Okafor
+    group: postdoc
+    role: Postdoctoral Fellow
+    bio: Volatile profiling of microalgae; GC-O and lipid oxidation.
+
+  - name: Ishaan Kulkarni
+    group: phd
+    role: PhD student (2024–)
+    github: ""
+    bio: Low-lipoxygenase chickpea and pea lines; beany-flavour chemistry.
+
+  - name: Leila Haddad
+    group: phd
+    role: PhD student (2026–)
+    bio: Fermenting spirulina with lactic acid bacteria to remove off-flavours.
+
+  - name: Tanvi Joshi
+    group: ms
+    role: MSc student
+    bio: Consumer acceptance of algae-enriched breads.
+
+  - name: Ravi Kumar
+    group: staff
+    role: Lab manager & sensory panel coordinator
+
+  - name: Sara Lindqvist
+    group: alumni
+    role: Visiting researcher (2026)
+    now: R&D scientist, plant-based foods company

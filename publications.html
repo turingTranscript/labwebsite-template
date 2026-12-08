@@ -1,0 +1,43 @@
+---
+layout: page
+title: Publications
+subtitle: Papers, preprints and software from the lab. Lab members in bold.
+permalink: /publications/
+prose: false
+---
+{% comment %}
+  Edit _data/publications.yml (newest first) — nothing to change here.
+  Items per page: publications_per_page in _config.yml.
+  Without JavaScript the full list is shown, so nothing is ever hidden.
+{% endcomment %}
+{% assign pubs = site.data.publications %}
+
+<div class="pub-controls" id="pub-controls" hidden>
+  <input type="search" id="pub-search" placeholder="Search title, author, journal…" aria-label="Search publications">
+  <select id="pub-type" aria-label="Filter by type">
+    <option value="">All types</option>
+    {% assign types = pubs | map: "type" | compact | uniq | sort %}
+    {% for t in types %}<option value="{{ t }}">{{ t | capitalize }}</option>{% endfor %}
+  </select>
+  <select id="pub-year" aria-label="Filter by year">
+    <option value="">All years</option>
+    {% assign years = pubs | map: "year" | uniq %}
+    {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+  </select>
+  <span id="pub-count" class="muted" aria-live="polite"></span>
+</div>
+
+<ol class="pub-list" id="pub-list" data-per-page="{{ site.publications_per_page | default: 10 }}">
+  {% for pub in pubs %}{% include pub-item.html pub=pub %}{% endfor %}
+</ol>
+
+<nav class="pagination" id="pub-pagination" aria-label="Publication pages"></nav>
+
+{% if site.social.scholar != "" or site.social.orcid != "" %}
+<p class="muted">Complete list:
+  {% if site.social.scholar and site.social.scholar != "" %}<a href="{{ site.social.scholar }}">Google Scholar</a>{% endif %}
+  {% if site.social.orcid and site.social.orcid != "" %} · <a href="https://orcid.org/{{ site.social.orcid }}">ORCID</a>{% endif %}
+</p>
+{% endif %}
+
+<script src="{{ '/assets/js/paginate.js' | relative_url }}"></script>

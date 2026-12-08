@@ -1,0 +1,38 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<meta name="color-scheme" content="light dark">
+{% if site.favicon and site.favicon != "" %}<link rel="icon" href="{{ site.favicon | relative_url }}" type="image/svg+xml">{% endif %}
+{% if site.favicon_png and site.favicon_png != "" %}<link rel="icon" href="{{ site.favicon_png | relative_url }}" sizes="32x32" type="image/png">{% endif %}
+{% if site.apple_touch_icon and site.apple_touch_icon != "" %}<link rel="apple-touch-icon" href="{{ site.apple_touch_icon | relative_url }}">{% endif %}
+
+{%- assign palette_ids = site.data.palettes | map: "id" -%}
+<script>
+  /* Set colour mode + scheme before the page paints (prevents a white flash). */
+  (function () {
+    var d = document.documentElement, ns = "lab{{ site.baseurl }}:";
+    function get(k) { try { return localStorage.getItem(ns + k); } catch (e) { return null; } }
+    var def = "{{ site.design.default_mode | default: 'auto' }}";
+    d.setAttribute("data-ns", ns);
+    d.setAttribute("data-default-mode", def);
+    var mode = get("mode") || def;
+    if (mode !== "light" && mode !== "dark") {
+      mode = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var ids = {{ palette_ids | jsonify }};
+    var pal = {% if site.design.show_palette_picker %}get("palette") ||{% endif %} "{{ site.design.palette | default: 'algae' }}";
+    if (ids.indexOf(pal) < 0) pal = "{{ site.design.palette | default: 'algae' }}";
+    d.setAttribute("data-mode", mode);
+    d.setAttribute("data-palette", pal);
+    d.className += " js";
+  })();
+</script>
+<style>
+  :root { --max-width: {{ site.design.max_width | default: '1080px' }}; }
+  {%- for p in site.data.palettes %}
+  [data-palette="{{ p.id }}"] { --accent: {{ p.light.accent }}; --accent-strong: {{ p.light.strong }}; --accent-soft: {{ p.light.soft }}; --on-accent: {{ p.light.text }}; }
+  [data-mode="dark"][data-palette="{{ p.id }}"] { --accent: {{ p.dark.accent }}; --accent-strong: {{ p.dark.strong }}; --accent-soft: {{ p.dark.soft }}; --on-accent: {{ p.dark.text }}; }
+  {%- endfor %}
+</style>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">

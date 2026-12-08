@@ -1,0 +1,39 @@
+---
+layout: page
+title: News
+subtitle: Papers, people, grants and goings-on.
+prose: false
+---
+{% comment %}
+  Paginated automatically by jekyll-paginate (posts per page: `paginate` in _config.yml).
+  Add news by creating a file in _posts/ named YYYY-MM-DD-short-title.md
+{% endcomment %}
+<div class="news-list">
+{% for post in paginator.posts %}
+  {% include news-item.html post=post %}
+{% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="News pages">
+  {% if paginator.previous_page %}
+    <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}">← Newer</a>
+  {% else %}
+    <span class="page-link disabled">← Newer</span>
+  {% endif %}
+  {% for p in (1..paginator.total_pages) %}
+    {% if p == paginator.page %}
+      <span class="page-link current" aria-current="page">{{ p }}</span>
+    {% elsif p == 1 %}
+      <a class="page-link" href="{{ '/news/' | relative_url }}">{{ p }}</a>
+    {% else %}
+      <a class="page-link" href="{{ site.paginate_path | replace: ':num', p | relative_url }}">{{ p }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">Older →</a>
+  {% else %}
+    <span class="page-link disabled">Older →</span>
+  {% endif %}
+</nav>
+{% endif %}

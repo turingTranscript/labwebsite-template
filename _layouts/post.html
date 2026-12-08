@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="prose">
+  <p class="meta"><a href="{{ '/news/' | relative_url }}">News</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.tags.size > 0 %}<p>{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+  {% if page.image %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}">{% endif %}
+  {{ content }}
+
+  <nav class="post-nav" aria-label="More news">
+    {% if page.next %}<a class="prev" href="{{ page.next.url | relative_url }}"><small>← Newer</small>{{ page.next.title }}</a>{% endif %}
+    {% if page.previous %}<a class="next" href="{{ page.previous.url | relative_url }}"><small>Older →</small>{{ page.previous.title }}</a>{% endif %}
+  </nav>
+</article>

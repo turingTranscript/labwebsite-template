@@ -1,0 +1,12 @@
+<svg class="logo-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 37C7 19.5 19 8 39 8c0 18-12 29-32 29z"/>
+    <path d="M7 37 26 18"/>
+    <path d="M15.5 28.5h7.5M20.5 23.5v-6"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="36.5" cy="36.5" r="4"/>
+    <circle cx="27.5" cy="42" r="2.6"/>
+    <circle cx="42.5" cy="28" r="2.6"/>
+  </g>
+</svg>

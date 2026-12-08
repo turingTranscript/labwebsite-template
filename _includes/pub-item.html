@@ -1,0 +1,13 @@
+{% assign p = include.pub %}
+<li class="pub" data-year="{{ p.year }}" data-type="{{ p.type | default: 'article' }}">
+  <span class="pub-title">{{ p.title }}</span>
+  <span class="pub-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+  <span class="pub-venue"><em>{{ p.journal }}</em> ({{ p.year }}){% if p.type and p.type != 'article' %} <span class="badge badge-{{ p.type }}">{{ p.type }}</span>{% endif %}</span>
+  <span class="pub-links">
+    {% if p.doi and p.doi != "" %}<a href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
+    {% if p.url and p.url != "" %}<a href="{{ p.url }}">Link</a>{% endif %}
+    {% if p.pdf and p.pdf != "" %}<a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}
+    {% if p.code and p.code != "" %}<a href="{{ p.code }}">Code</a>{% endif %}
+    {% if p.data and p.data != "" %}<a href="{{ p.data }}">Data</a>{% endif %}
+  </span>
+</li>

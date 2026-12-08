@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------
+# COLOUR SCHEMES
+# Pick the default in _config.yml → design.palette.
+# To add your own: copy a block, give it a new id, and change the colours.
+#   accent  — links, buttons, logo, highlights
+#   strong  — hover state (a little darker in light mode, lighter in dark mode)
+#   soft    — tinted backgrounds (cards, tags)
+#   text    — text drawn on top of the accent colour (buttons)
+# Keep accent readable on the background: aim for a contrast ratio of 4.5:1 or more
+# (check at https://webaim.org/resources/contrastchecker/).
+# ------------------------------------------------------------------
+
+- id: algae
+  name: Algal green
+  light: { accent: "#2f7a4d", strong: "#215a38", soft: "#eaf4ee", text: "#ffffff" }
+  dark:  { accent: "#7fc89c", strong: "#a8dcbc", soft: "#18261e", text: "#0c1610" }
+
+- id: kelp
+  name: Kelp teal
+  light: { accent: "#1d6f6a", strong: "#14514d", soft: "#e5f2f1", text: "#ffffff" }
+  dark:  { accent: "#6cc3bc", strong: "#9cdbd5", soft: "#142828", text: "#0a1716" }
+
+- id: ocean
+  name: Ocean blue
+  light: { accent: "#1f5f8b", strong: "#164766", soft: "#e8f0f6", text: "#ffffff" }
+  dark:  { accent: "#72b4e0", strong: "#9dcbec", soft: "#16222d", text: "#0b131a" }
+
+- id: turmeric
+  name: Turmeric
+  light: { accent: "#9a5510", strong: "#74400b", soft: "#f8efe4", text: "#ffffff" }
+  dark:  { accent: "#e9a75b", strong: "#f2c48f", soft: "#2a2016", text: "#1a1108" }
+
+- id: beetroot
+  name: Beetroot
+  light: { accent: "#9b2c5a", strong: "#782244", soft: "#f6e9ef", text: "#ffffff" }
+  dark:  { accent: "#e58bb0", strong: "#efb2cb", soft: "#2a1820", text: "#1a0c12" }
+
+- id: graphite
+  name: Graphite
+  light: { accent: "#3f4a55", strong: "#262d34", soft: "#eef0f2", text: "#ffffff" }
+  dark:  { accent: "#b4c0cc", strong: "#d6dee6", soft: "#1f2429", text: "#101418" }

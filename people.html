@@ -1,0 +1,56 @@
+---
+layout: page
+title: People
+subtitle: Chemists, biologists, food scientists and a very well-trained tasting panel.
+permalink: /people/
+prose: false
+---
+{% comment %} Edit _data/people.yml to add or move people. {% endcomment %}
+{% assign all = site.data.people.members %}
+
+<nav class="jump" aria-label="Jump to group">
+  {% for g in site.data.people.groups %}
+    {% assign members = all | where: "group", g.key %}
+    {% if members.size > 0 %}<a href="#{{ g.key }}">{{ g.title }}</a>{% endif %}
+  {% endfor %}
+</nav>
+
+{% for g in site.data.people.groups %}
+  {% assign members = all | where: "group", g.key %}
+  {% if members.size > 0 %}
+  <h2 id="{{ g.key }}">{{ g.title }}</h2>
+
+  {% if g.key == "alumni" %}
+  <ul class="alumni">
+    {% for m in members %}
+    <li><strong>{{ m.name }}</strong>{% if m.role %} · {{ m.role }}{% endif %}{% if m.now %} <span class="muted">→ {{ m.now }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="people{% if g.key == 'pi' %} people-pi{% endif %}">
+    {% for m in members %}
+    <div class="person">
+      {% if m.photo and m.photo != "" %}
+        <img class="avatar" src="{{ '/assets/img/people/' | append: m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy">
+      {% else %}
+        {% assign words = m.name | remove: "Dr. " | remove: "Prof. " | split: " " %}
+        <div class="avatar avatar-initials" aria-hidden="true">{{ words.first | slice: 0 }}{{ words.last | slice: 0 }}</div>
+      {% endif %}
+      <div>
+        <h3>{{ m.name }}</h3>
+        {% if m.role %}<p class="role">{{ m.role }}</p>{% endif %}
+        {% if m.bio %}<p>{{ m.bio }}</p>{% endif %}
+        <p class="person-links">
+          {% if m.email and m.email != "" %}<a href="mailto:{{ m.email }}">Email</a>{% endif %}
+          {% if m.website and m.website != "" %}<a href="{{ m.website }}">Website</a>{% endif %}
+          {% if m.scholar and m.scholar != "" %}<a href="{{ m.scholar }}">Scholar</a>{% endif %}
+          {% if m.orcid and m.orcid != "" %}<a href="https://orcid.org/{{ m.orcid }}">ORCID</a>{% endif %}
+          {% if m.github and m.github != "" %}<a href="https://github.com/{{ m.github }}">GitHub</a>{% endif %}
+        </p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+{% endfor %}

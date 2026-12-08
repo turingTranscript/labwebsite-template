@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{% comment %} The home page is controlled from the `home:` section of _config.yml. {% endcomment %}
+<section class="hero">
+  <p class="eyebrow">{{ site.department }}, {{ site.institution }}</p>
+  <h1>{{ site.title }}</h1>
+  <p class="lead">{{ site.home.intro | default: site.description }}</p>
+  {% if site.home.buttons %}
+  <p class="hero-actions">
+    {% for b in site.home.buttons %}
+    <a class="button{% if b.style == 'ghost' %} button-ghost{% endif %}" href="{{ b.url | relative_url }}">{{ b.label }}</a>
+    {% endfor %}
+  </p>
+  {% endif %}
+</section>
+
+{% if site.home.show_research %}
+<section aria-labelledby="h-research">
+  <div class="section-head">
+    <h2 id="h-research">What we work on</h2>
+    <a href="{{ '/research/' | relative_url }}">Research →</a>
+  </div>
+  <div class="cards">
+    {% for r in site.data.research %}
+    <a class="card" href="{{ '/research/' | relative_url }}#{{ r.title | slugify }}">
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.short | default: r.summary }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="two-col">
+  {% if site.home.show_news %}
+  <section aria-labelledby="h-news">
+    <div class="section-head">
+      <h2 id="h-news">Latest news</h2>
+      <a href="{{ '/news/' | relative_url }}">All news →</a>
+    </div>
+    <div class="news-list">
+      {% for post in site.posts limit: site.home.news_count %}
+        {% include news-item.html post=post %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if site.home.show_publications %}
+  <section aria-labelledby="h-pubs">
+    <div class="section-head">
+      <h2 id="h-pubs">Selected papers</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications →</a>
+    </div>
+    {% assign selected = site.data.publications | where: "highlight", true %}
+    <ol class="pub-list">
+      {% for pub in selected limit: site.home.publications_count %}{% include pub-item.html pub=pub %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>

@@ -1,0 +1,120 @@
+# ==================================================================
+#  LAB WEBSITE TEMPLATE — everything a lab normally changes is here.
+#  After editing this file, restart `jekyll serve` (GitHub rebuilds
+#  automatically). Content lives in _data/ and _posts/.
+# ==================================================================
+
+# ------------------------------------------------------------------
+# 1. IDENTITY
+# ------------------------------------------------------------------
+title: "Flavor Development Lab"
+short_title: "FlavorLab"            # used where space is tight (mobile header)
+tagline: "Better-tasting foods from algae, plants & legumes"
+description: >-
+  We study the chemistry and perception of flavour in microalgae,
+  pulses and other plant foods, and develop ways to make sustainable
+  proteins taste great.
+institution: "Example University"
+department: "Department of Food Science & Technology"
+address: "Room 214, Bioprocess Building, Example University, City 000000"
+email: "flavorlab@example.edu"
+lang: en
+
+# Site address. For a repo named <user>.github.io keep baseurl empty.
+# For any other repo name (e.g. github.com/user/flavorlab) use baseurl: "/flavorlab"
+url: "https://username.github.io"
+baseurl: ""
+
+# ------------------------------------------------------------------
+# 2. BRANDING
+# ------------------------------------------------------------------
+# Leave empty to use the built-in leaf-and-cells mark, which takes the
+# colour of the active colour scheme. Or point to your own file:
+#   lab_logo: "/assets/img/my-logo.svg"
+lab_logo: ""
+show_title_in_header: true          # false = logo only (use with a wordmark logo)
+
+favicon: "/assets/img/favicon.svg"          # modern browsers
+favicon_png: "/assets/img/favicon-32.png"   # older browsers
+apple_touch_icon: "/assets/img/apple-touch-icon.png"  # iOS home screen
+social_image: "/assets/img/social-card.png" # preview image when shared on social media / chat
+
+# ------------------------------------------------------------------
+# 3. DESIGN
+# ------------------------------------------------------------------
+design:
+  palette: algae          # algae | kelp | ocean | turmeric | beetroot | graphite
+                          #  (add your own in _data/palettes.yml)
+  default_mode: auto      # auto (follow the visitor's system) | light | dark
+  show_mode_toggle: true  # sun/moon button in the header
+  show_palette_picker: true   # let visitors try other colour schemes
+  heading_font: serif     # serif | sans
+  max_width: 1080px       # width of the content column
+
+# ------------------------------------------------------------------
+# 4. HOME PAGE
+# ------------------------------------------------------------------
+home:
+  intro: >-
+    We make sustainable foods delicious — by understanding where
+    "grassy", "fishy" and "beany" notes come from, and how to turn them
+    into flavours people love.
+  buttons:
+    - label: Our research
+      url: /research/
+      style: primary
+    - label: Join the lab
+      url: /join/
+      style: ghost
+  show_research: true
+  show_news: true
+  news_count: 3
+  show_publications: true
+  publications_count: 3       # papers with `highlight: true`
+
+# ------------------------------------------------------------------
+# 5. PAGINATION
+# ------------------------------------------------------------------
+paginate: 5                       # news posts per page (built by jekyll-paginate)
+paginate_path: "/news/page:num/"  # don't change unless you move news/index.html
+publications_per_page: 10         # in the browser, with search & filters
+
+# ------------------------------------------------------------------
+# 6. LINKS (footer). Delete or leave "" to hide.
+# ------------------------------------------------------------------
+social:
+  github: "your-github"
+  scholar: "https://scholar.google.com/citations?user=XXXX"
+  orcid: "0000-0000-0000-0000"
+  linkedin: ""
+  bluesky: ""
+  twitter: ""
+
+# ==================================================================
+#  BUILD SETTINGS — no need to edit below this line
+# ==================================================================
+permalink: /news/:year/:month/:title/
+markdown: kramdown
+timezone: Asia/Kolkata
+logo: "/assets/img/apple-touch-icon.png"   # used by search engines (jekyll-seo-tag)
+image: "/assets/img/social-card.png"
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+  - tools

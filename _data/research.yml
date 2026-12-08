@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------
+# RESEARCH THEMES — shown on the Research page and as cards on the home page.
+#   short     one line for the home-page card (optional; falls back to summary)
+#   summary   a paragraph for the Research page
+#   keywords  optional tags
+#   image     optional, e.g. /assets/img/research/algae.jpg
+# ------------------------------------------------------------------
+
+- title: Algal flavour
+  short: Tracing the "fishy" and "grassy" notes of microalgae to their molecular sources.
+  summary: >
+    Microalgae such as Chlorella, Arthrospira (spirulina) and Nannochloropsis
+    are protein-rich and sustainable, but their flavour holds them back. We map
+    which volatile compounds cause fishy, marine and grassy notes, how they form
+    during cultivation and drying, and how strain choice and processing can
+    reduce them.
+  keywords: [microalgae, volatiles, lipid oxidation, strain selection]
+
+- title: Legume & pulse flavour
+  short: Taming the "beany" taste of peas, chickpeas, lentils and mung beans.
+  summary: >
+    Beany and bitter notes in pulses come largely from lipoxygenase activity and
+    saponins. We combine plant lines with low lipoxygenase activity, gentle processing
+    and flavour chemistry to make pulse proteins taste clean, without additives.
+  keywords: [pea, chickpea, lentil, lipoxygenase, hexanal]
+
+- title: Fermentation for flavour
+  short: Using microbes to remove off-flavours and build savoury, umami depth.
+  summary: >
+    Lactic acid bacteria, yeasts and koji moulds can break down off-flavour
+    compounds and create new, desirable ones. We screen strains and design
+    fermentations for algal and plant protein ingredients.
+  keywords: [lactic fermentation, koji, umami peptides]
+
+- title: Sensory science & data
+  short: Linking chemistry to what people actually taste, with panels and machine learning.
+  summary: >
+    Our trained panel and consumer studies tell us what matters to eaters. We
+    connect sensory data to GC-MS/GC-O profiles and build open models that
+    predict flavour from chemistry.
+  keywords: [descriptive analysis, GC-O, consumer testing, machine learning]
