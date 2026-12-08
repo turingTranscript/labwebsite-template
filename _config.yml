@@ -14,16 +14,16 @@ description: >-
   We study the chemistry and perception of flavour in microalgae,
   pulses and other plant foods, and develop ways to make sustainable
   proteins taste great.
-institution: "Example University"
-department: "Department of Food Science & Technology"
-address: "Room 214, Bioprocess Building, Example University, City 000000"
-email: "flavorlab@example.edu"
+institution: "Mahindra University University"
+department: "Centre for Life Sciences"
+address: "Survey No: 62/1A, Bahadurpally, Jeedimetla, Hyderabad, Telangana 500043, India"
+email: "sarat.togercheti@mahindrauniversity.edu.in"
 lang: en
 
 # Site address. For a repo named <user>.github.io keep baseurl empty.
 # For any other repo name (e.g. github.com/user/flavorlab) use baseurl: "/flavorlab"
-url: "https://username.github.io"
-baseurl: ""
+url: "https://turingTranscript.github.io"
+baseurl: "/labwebsite-template"
 
 # ------------------------------------------------------------------
 # 2. BRANDING
